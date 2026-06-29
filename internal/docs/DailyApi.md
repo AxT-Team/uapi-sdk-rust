@@ -1,10 +1,11 @@
 # \DailyApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_daily_news_image**](DailyApi.md#get_daily_news_image) | **GET** /daily/news-image | 每日新闻图
+[**get_daily_word**](DailyApi.md#get_daily_word) | **GET** /daily/word | 每日单词
 
 
 
@@ -31,6 +32,43 @@ No authorization required
 
 - **Content-Type**: Not defined
 - **Accept**: image/jpeg, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_daily_word
+
+> models::GetDailyWord200Response get_daily_word(lang, category, count, date, seed, example, phonetic, define)
+每日单词
+
+想给你的学习打卡、英语小组件或机器人推送加一个『每日单词』？这个接口每天给你一个稳定的单词，同一天多次请求结果一致。  ## 功能概述 默认返回 1 个英文单词，支持按词库范围筛选，可选择是否附带例句和音标。也可以用 `count` 一次返回多个词，用于词汇复习列表。  ## 词库选项 - `all`：全部英文词库，适合通用每日推荐。 - `cet4`：大学英语四级词汇，适合基础复习。 - `cet6`：大学英语六级词汇，适合进阶复习。 - `ielts`：雅思词汇，适合留学考试准备。 - `toefl`：托福词汇，适合北美考试准备。 - `gre`：GRE 词汇，适合高阶词汇训练。  ## 使用须知 > [!IMPORTANT] > `date` 与 `seed` 用于复现某一天或某个固定的取词结果，二者不能同时传入。
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**lang** | Option<**String**> | 语种，目前支持 en，默认 en。 |  |[default to en]
+**category** | Option<**String**> | 词库范围：all/cet4/cet6/ielts/toefl/gre，默认 all。 |  |[default to all]
+**count** | Option<**i32**> | 返回数量，1-20，默认 1。 |  |[default to 1]
+**date** | Option<**String**> | 日期，格式 YYYY-MM-DD，作为每日单词的种子基准。 |  |
+**seed** | Option<**i32**> | 固定种子，结果可复现；不可与 date 同时使用。 |  |
+**example** | Option<**bool**> | 是否返回例句，默认 true。 |  |[default to true]
+**phonetic** | Option<**bool**> | 是否返回音标，默认 true。 |  |[default to true]
+**define** | Option<**bool**> | 是否为每个单词附带详细释义（音标发音、中英释义、词形、词组、近义词、双语例句），默认 false。 |  |[default to false]
+
+### Return type
+
+[**models::GetDailyWord200Response**](get_daily_word_200_response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

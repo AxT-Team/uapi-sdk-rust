@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**top_text** | Option<**String**> | 表情包上方的文字内容。你们怎么不说话了，是不是都在偷偷 _______ | [optional]
 **bottom_text** | Option<**String**> | 表情包下方的文字内容。求求你_______ | [optional]
+**top_text** | Option<**String**> | 表情包上方的文字内容。你们怎么不说话了，是不是都在偷偷 _______ | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

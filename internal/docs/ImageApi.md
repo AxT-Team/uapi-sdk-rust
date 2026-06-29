@@ -1,6 +1,6 @@
 # \ImageApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -50,14 +50,14 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: image/*, application/json
+- **Accept**: image/png, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_image_bing_daily
 
-> std::path::PathBuf get_image_bing_daily(date, resolution, format)
+> std::path::PathBuf get_image_bing_daily(date, random, resolution, format)
 获取必应每日壁纸
 
 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
@@ -68,6 +68,7 @@ No authorization required
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **date** | Option<**String**> | 壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。 |  |
+**random** | Option<**bool**> | 是否每次请求随机返回一张历史壁纸。传 `true` 时生效；不能和 `date` 同时使用。不传或传 `false` 时保持默认当天/指定日期逻辑。 |  |[default to false]
 **resolution** | Option<**String**> | 返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。 |  |[default to 4k]
 **format** | Option<**String**> | 响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。 |  |[default to image]
 
@@ -243,7 +244,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: multipart/form-data
-- **Accept**: image/*, application/json
+- **Accept**: image/png, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -319,7 +320,7 @@ No authorization required
 
 ## post_image_motou
 
-> std::path::PathBuf post_image_motou(image_url, file, bg_color)
+> std::path::PathBuf post_image_motou(bg_color, file, image_url)
 生成摸摸头GIF
 
 除了使用QQ头像，你还可以通过上传自己的图片或提供图片URL来制作独一无二的摸摸头GIF。  ## 功能概述 此接口通过POST方法，支持两种方式生成GIF： 1.  **图片URL**：在表单中提供 `image_url` 字段。 2.  **上传图片**：在表单中上传 `file` 文件。  ## 使用须知 - **响应格式**：接口成功时直接返回 `image/gif` 格式的二进制数据。 - **参数优先级**：如果同时提供了 `image_url` 和上传的 `file` 文件，系统将 **优先使用 `image_url`**。 - **背景颜色**：同样支持 `bg_color` 表单字段来控制GIF背景。
@@ -329,9 +330,9 @@ No authorization required
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**image_url** | Option<**String**> | 图片的URL地址。如果提供此项，将优先使用该URL的图片。 |  |
-**file** | Option<**std::path::PathBuf**> | 上传的图片文件。支持JPG、PNG、GIF等常见格式。 |  |
 **bg_color** | Option<**String**> | GIF的背景颜色。可选值为 'white', 'black', 'transparent'。 |  |
+**file** | Option<**std::path::PathBuf**> | 上传的图片文件。支持JPG、PNG、GIF等常见格式。 |  |
+**image_url** | Option<**String**> | 图片的URL地址。如果提供此项，将优先使用该URL的图片。 |  |
 
 ### Return type
 
@@ -370,7 +371,7 @@ Name | Type | Description  | Required | Notes
 
 ### Authorization
 
-No authorization required
+[BearerAuth](../README.md#BearerAuth)
 
 ### HTTP request headers
 
@@ -382,7 +383,7 @@ No authorization required
 
 ## post_image_ocr
 
-> models::PostImageOcr200Response post_image_ocr(file, url, image_base64, image_name, need_location, return_markdown, enable_cls)
+> models::PostImageOcr200Response post_image_ocr(enable_cls, file, image_base64, image_name, need_location, return_markdown, url)
 通用 OCR 文字识别
 
 无论您是需要实现票据的自动化录入，还是在网页前端对图片上的文字进行坐标框选，这个高精度的 OCR 接口都能为您提供强大的基础能力。  ## 功能概述 > [!IMPORTANT] > 如果您只关心图片上写了什么（例如截图取字或内容安全审核），强烈建议将 `need_location` 设置为 `false`。这会大幅精简返回的 JSON 数据体积，提升网络传输与系统解析效率。  除了常规的图片转文字，这个接口还针对实际开发场景做了一些实用设计： - **前端文字高亮与结构化分析**：默认返回每一段文字的矩形坐标和四个顶点坐标。这非常适合使用 Canvas 在原图上画框高亮，或者在后端根据相对位置提取票据中的键值对信息。 - **复杂拍摄环境下的抗畸变**：针对手机拍摄导致的旋转或倾斜，可以开启 `enable_cls=true`。服务端在识别前会自动进行方向预校正，显著提升识别准确率。 - **灵活的输入与请求要求**：接口支持 `file`、`url` 或 `image_base64` 三种方式输入。请确保请求格式为 `multipart/form-data`，且图片链接在公网可直接访问。
@@ -392,13 +393,13 @@ No authorization required
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**enable_cls** | Option<**String**> | 是否开启额外的文字方向校正。请传 `true` 或 `false`，不传时默认是 `false`。 |  |[default to false]
 **file** | Option<**std::path::PathBuf**> | 待识别的图片文件。支持 JPG、JPEG、PNG、BMP、GIF、WebP 等常见格式，最大不超过 10MB。请勿与 url 或 image_base64 同时提交。 |  |
-**url** | Option<**String**> | 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 |  |
 **image_base64** | Option<**String**> | 图片的 Base64 字符串。可以传完整 Data URI，也可以只传纯 Base64 内容。请勿与 file 或 url 同时提交。 |  |
 **image_name** | Option<**String**> | 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留或推断扩展名。 |  |
 **need_location** | Option<**String**> | 是否返回文字坐标信息。请传 `true` 或 `false`，不传时默认是 `true`。 |  |[default to true]
 **return_markdown** | Option<**String**> | 是否额外返回整理后的 Markdown 文本。请传 `true` 或 `false`，不传时默认是 `false`。 |  |[default to false]
-**enable_cls** | Option<**String**> | 是否开启额外的文字方向校正。请传 `true` 或 `false`，不传时默认是 `false`。 |  |[default to false]
+**url** | Option<**String**> | 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 |  |
 
 ### Return type
 
@@ -475,7 +476,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: multipart/form-data
-- **Accept**: image/*, application/json
+- **Accept**: image/png, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

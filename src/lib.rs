@@ -1,4 +1,4 @@
-//! UAPI Rust SDK
+//! UAPI OpenAPI Rust SDK
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
 mod client;

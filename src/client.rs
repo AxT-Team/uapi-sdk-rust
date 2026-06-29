@@ -1,5 +1,5 @@
 use crate::errors::{ApiErrorBody, Error, RateLimitPolicyEntry, RateLimitStateEntry, ResponseMeta};
-use crate::services::{ClipzyZaiXianJianTieBanService,ConvertService,DailyService,GameService,ImageService,MiscService,NetworkService,PoemService,RandomService,SocialService,StatusService,TextService,TranslateService,WebparseService,MinGanCiShiBieService,ZhiNengSouSuoService
+use crate::services::{ClipzyZaiXianJianTieBanService,ConvertService,DailyService,DictionaryService,GameService,ImageService,MiscService,NetworkService,PoemService,RandomService,SocialService,StatusService,TextService,TranslateService,WebparseService,MinGanCiShiBieService,ZhiNengSouSuoService,ShuiYinYuAigcBiaoShiService
 };
 use crate::Result;
 use once_cell::sync::Lazy;
@@ -70,6 +70,9 @@ impl Client {
     pub fn daily(&self) -> DailyService<'_> {
         DailyService { client: self }
     }
+    pub fn dictionary(&self) -> DictionaryService<'_> {
+        DictionaryService { client: self }
+    }
     pub fn game(&self) -> GameService<'_> {
         GameService { client: self }
     }
@@ -108,6 +111,9 @@ impl Client {
     }
     pub fn zhi_neng_sou_suo(&self) -> ZhiNengSouSuoService<'_> {
         ZhiNengSouSuoService { client: self }
+    }
+    pub fn shui_yin_yu_aigc_biao_shi(&self) -> ShuiYinYuAigcBiaoShiService<'_> {
+        ShuiYinYuAigcBiaoShiService { client: self }
     }
 
     fn create_request(
