@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GetMiscHotboard200ResponseOneOf : 默认模式 / 时光机模式
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetMiscHotboard200ResponseOneOf {
     /// 热榜条目列表。
@@ -21,12 +22,13 @@ pub struct GetMiscHotboard200ResponseOneOf {
     pub snapshot_time: Option<i32>,
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
-    /// 热榜更新时间。时光机模式下对应返回快照的更新时间。
+    /// 热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。
     #[serde(rename = "update_time", skip_serializing_if = "Option::is_none")]
     pub update_time: Option<String>,
 }
 
 impl GetMiscHotboard200ResponseOneOf {
+    /// 默认模式 / 时光机模式
     pub fn new() -> GetMiscHotboard200ResponseOneOf {
         GetMiscHotboard200ResponseOneOf {
             list: None,

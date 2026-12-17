@@ -26,8 +26,8 @@ pub struct GetSocialBilibiliReplies200Response {
     #[serde(rename = "folder", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub folder: Option<Option<serde_json::Value>>,
     /// 热门评论列表。结构与 `replies` 中的对象一致。如果当前页是第一页，且有热门评论，则此数组非空。
-    #[serde(rename = "hots", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub hots: Option<Option<Vec<serde_json::Value>>>,
+    #[serde(rename = "hots", skip_serializing_if = "Option::is_none")]
+    pub hots: Option<Vec<serde_json::Value>>,
     /// 评论区公告信息。没有公告时为 null。
     #[serde(rename = "notice", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub notice: Option<Option<serde_json::Value>>,

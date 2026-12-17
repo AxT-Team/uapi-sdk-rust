@@ -43,8 +43,8 @@ pub struct GetSocialBilibiliLiveroom200Response {
     /// 本次直播开始的时间，格式为 `YYYY-MM-DD HH:mm:ss`。如果未开播，则为空字符串。
     #[serde(rename = "live_time", skip_serializing_if = "Option::is_none")]
     pub live_time: Option<String>,
-    #[serde(rename = "new_pendants", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub new_pendants: Option<Option<Box<models::GetSocialBilibiliLiveroom200ResponseNewPendants>>>,
+    #[serde(rename = "new_pendants", skip_serializing_if = "Option::is_none")]
+    pub new_pendants: Option<Box<models::GetSocialBilibiliLiveroom200ResponseNewPendants>>,
     /// 直播间当前的人气值（对应你文档里的 PopularValue，不代表真实在线人数）。
     #[serde(rename = "online", skip_serializing_if = "Option::is_none")]
     pub online: Option<f64>,

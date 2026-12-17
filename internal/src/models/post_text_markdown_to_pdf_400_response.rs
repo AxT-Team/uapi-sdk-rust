@@ -15,12 +15,12 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum PostTextMarkdownToPdf400Response {
     PostTextMarkdownToHtml400ResponseOneOf(Box<models::PostTextMarkdownToHtml400ResponseOneOf>),
-    Markdown(Box<models::Markdown>),
+    PostTextMarkdownToHtml400ResponseOneOf1(Box<models::PostTextMarkdownToHtml400ResponseOneOf1>),
     PostTextMarkdownToPdf400ResponseOneOf(Box<models::PostTextMarkdownToPdf400ResponseOneOf>),
     PostTextMarkdownToPdf400ResponseOneOf1(Box<models::PostTextMarkdownToPdf400ResponseOneOf1>),
-    Html(Box<models::Html>),
     PostTextMarkdownToPdf400ResponseOneOf2(Box<models::PostTextMarkdownToPdf400ResponseOneOf2>),
     PostTextMarkdownToPdf400ResponseOneOf3(Box<models::PostTextMarkdownToPdf400ResponseOneOf3>),
+    PostTextMarkdownToPdf400ResponseOneOf4(Box<models::PostTextMarkdownToPdf400ResponseOneOf4>),
 }
 
 impl Default for PostTextMarkdownToPdf400Response {

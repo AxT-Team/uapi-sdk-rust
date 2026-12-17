@@ -13,15 +13,19 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostSensitiveWordAnalyzeRequest {
-    /// 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。
-    #[serde(rename = "keywords")]
-    pub keywords: Vec<String>,
+    /// 要分析的单个关键词。最长 1,000 字符。
+    #[serde(rename = "keyword", skip_serializing_if = "Option::is_none")]
+    pub keyword: Option<String>,
+    /// 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。
+    #[serde(rename = "keywords", skip_serializing_if = "Option::is_none")]
+    pub keywords: Option<Vec<String>>,
 }
 
 impl PostSensitiveWordAnalyzeRequest {
-    pub fn new(keywords: Vec<String>) -> PostSensitiveWordAnalyzeRequest {
+    pub fn new() -> PostSensitiveWordAnalyzeRequest {
         PostSensitiveWordAnalyzeRequest {
-            keywords,
+            keyword: None,
+            keywords: None,
         }
     }
 }

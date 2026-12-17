@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub enum PostImageOcr400Response {
     PostImageOcr400ResponseOneOf(Box<models::PostImageOcr400ResponseOneOf>),
     PostImageOcr400ResponseOneOf1(Box<models::PostImageOcr400ResponseOneOf1>),
-    Base64(Box<models::Base64>),
+    PostImageOcr400ResponseOneOf2(Box<models::PostImageOcr400ResponseOneOf2>),
 }
 
 impl Default for PostImageOcr400Response {

@@ -46,6 +46,8 @@ pub enum Category {
     Fraud,
     #[serde(rename = "insult")]
     Insult,
+    #[serde(rename = "political")]
+    Political,
 }
 
 impl Default for Category {

@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GetMiscHotboard200ResponseOneOf1 : 搜索模式
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetMiscHotboard200ResponseOneOf1 {
     /// 匹配到的结果数量。
@@ -27,6 +28,7 @@ pub struct GetMiscHotboard200ResponseOneOf1 {
 }
 
 impl GetMiscHotboard200ResponseOneOf1 {
+    /// 搜索模式
     pub fn new() -> GetMiscHotboard200ResponseOneOf1 {
         GetMiscHotboard200ResponseOneOf1 {
             count: None,

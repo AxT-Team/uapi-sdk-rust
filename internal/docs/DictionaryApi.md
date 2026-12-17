@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_dictionary_audio**](DictionaryApi.md#get_dictionary_audio) | **GET** /dictionary/audio | 单词发音
 [**get_dictionary_lookup**](DictionaryApi.md#get_dictionary_lookup) | **GET** /dictionary/lookup | 单词查询
+[**get_dictionary_suggest**](DictionaryApi.md#get_dictionary_suggest) | **GET** /dictionary/suggest | 词典推荐语
 
 
 
@@ -42,7 +43,7 @@ No authorization required
 
 ## get_dictionary_lookup
 
-> models::GetDictionaryLookup200Response get_dictionary_lookup(word, lang)
+> models::GetDictionaryLookup200Response get_dictionary_lookup(word, lang, engine)
 单词查询
 
 想在自己的背单词应用、阅读插件或聊天机器人里加个查词功能？输入一个英文单词，就能立刻拿到一本详尽的“微型词典”。  ## 功能概述 传入你要查询的英文单词，接口会返回一整份全方位的词条数据。数据结构是高度动态的——如果某个单词没有常见词组或近义词，对应的字段会自动省略，方便前端精简渲染。  ## 返回内容涵盖 - **音标与发音** (`phonetics`)：包含英式（UK）与美式（US）音标，以及可直接在前端播放的发音音频链接。 - **中文释义** (`definitions`)：按词性归类的中文翻译。 - **英英释义** (`english_definitions`)：英文原汁原味的解释及附带的短例句。 - **词形变化** (`word_forms`)：复数、过去式、比较级等形态转换。 - **词组与近义词** (`phrases` / `synonyms`)：常见的搭配词组，以及按词性归类的近义词。 - **双语例句** (`examples`)：真实语境下的中英双语例句。
@@ -54,10 +55,42 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **word** | **String** | 要查询的英文单词，长度不超过 64 个字符。 | [required] |
 **lang** | Option<**String**> | 目标语种。目前仅支持 en（默认）。 |  |[default to en]
+**engine** | Option<**String**> | 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 |  |
 
 ### Return type
 
 [**models::GetDictionaryLookup200Response**](get_dictionary_lookup_200_response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_dictionary_suggest
+
+> models::GetDictionarySuggest200Response get_dictionary_suggest(q, limit)
+词典推荐语
+
+想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**q** | **String** | 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 | [required] |
+**limit** | Option<**i32**> | 最多返回多少条候选词。默认 10，最大 30。 |  |[default to 10]
+
+### Return type
+
+[**models::GetDictionarySuggest200Response**](get_dictionary_suggest_200_response.md)
 
 ### Authorization
 

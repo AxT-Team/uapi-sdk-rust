@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// PostTextMarkdownToPdf400ResponseOneOf2 : 包含原始 HTML
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostTextMarkdownToPdf400ResponseOneOf2 {
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
@@ -20,6 +21,7 @@ pub struct PostTextMarkdownToPdf400ResponseOneOf2 {
 }
 
 impl PostTextMarkdownToPdf400ResponseOneOf2 {
+    /// 包含原始 HTML
     pub fn new() -> PostTextMarkdownToPdf400ResponseOneOf2 {
         PostTextMarkdownToPdf400ResponseOneOf2 {
             code: None,

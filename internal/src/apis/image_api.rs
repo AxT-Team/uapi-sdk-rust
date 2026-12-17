@@ -102,6 +102,18 @@ pub enum PostImageFrombase64Error {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`post_image_matting`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PostImageMattingError {
+    Status400(models::PostImageMatting400Response),
+    Status413(models::PostImageMatting413Response),
+    Status415(models::PostImageMatting415Response),
+    Status502(models::PostImageMatting502Response),
+    Status503(models::PostImageMatting503Response),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`post_image_motou`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -197,12 +209,13 @@ pub async fn get_avatar_gravatar(configuration: &configuration::Configuration, e
     }
 }
 
-/// 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
-pub async fn get_image_bing_daily(configuration: &configuration::Configuration, date: Option<&str>, random: Option<bool>, resolution: Option<&str>, format: Option<&str>) -> Result<reqwest::Response, Error<GetImageBingDailyError>> {
+/// 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
+pub async fn get_image_bing_daily(configuration: &configuration::Configuration, date: Option<&str>, random: Option<bool>, resolution: Option<&str>, market: Option<&str>, format: Option<&str>) -> Result<reqwest::Response, Error<GetImageBingDailyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_date = date;
     let p_query_random = random;
     let p_query_resolution = resolution;
+    let p_query_market = market;
     let p_query_format = format;
 
     let uri_str = format!("{}/image/bing-daily", configuration.base_path);
@@ -216,6 +229,9 @@ pub async fn get_image_bing_daily(configuration: &configuration::Configuration, 
     }
     if let Some(ref param_value) = p_query_resolution {
         req_builder = req_builder.query(&[("resolution", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_market {
+        req_builder = req_builder.query(&[("market", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_format {
         req_builder = req_builder.query(&[("format", &param_value.to_string())]);
@@ -238,7 +254,7 @@ pub async fn get_image_bing_daily(configuration: &configuration::Configuration, 
     }
 }
 
-/// 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+/// 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 pub async fn get_image_bing_daily_history(configuration: &configuration::Configuration, date: Option<&str>, resolution: Option<&str>, page: Option<i32>, page_size: Option<i32>) -> Result<models::GetImageBingDailyHistory200Response, Error<GetImageBingDailyHistoryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_date = date;
@@ -542,6 +558,86 @@ pub async fn post_image_frombase64(configuration: &configuration::Configuration,
     } else {
         let content = resp.text().await?;
         let entity: Option<PostImageFrombase64Error> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+pub async fn post_image_matting(configuration: &configuration::Configuration, background_color: Option<&str>, feather_px: Option<i32>, file: Option<std::path::PathBuf>, image_base64: Option<&str>, image_name: Option<&str>, jpeg_quality: Option<i32>, model: Option<&str>, out_format: Option<&str>, output: Option<&str>, threshold: Option<f64>, url: Option<&str>) -> Result<models::PostImageMatting200Response, Error<PostImageMattingError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_form_background_color = background_color;
+    let p_form_feather_px = feather_px;
+    let p_form_file = file;
+    let p_form_image_base64 = image_base64;
+    let p_form_image_name = image_name;
+    let p_form_jpeg_quality = jpeg_quality;
+    let p_form_model = model;
+    let p_form_out_format = out_format;
+    let p_form_output = output;
+    let p_form_threshold = threshold;
+    let p_form_url = url;
+
+    let uri_str = format!("{}/image/matting", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    let mut multipart_form = reqwest::multipart::Form::new();
+    if let Some(param_value) = p_form_background_color {
+        multipart_form = multipart_form.text("background_color", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_feather_px {
+        multipart_form = multipart_form.text("feather_px", param_value.to_string());
+    }
+    // TODO: support file upload for 'file' parameter
+    if let Some(param_value) = p_form_image_base64 {
+        multipart_form = multipart_form.text("image_base64", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_image_name {
+        multipart_form = multipart_form.text("image_name", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_jpeg_quality {
+        multipart_form = multipart_form.text("jpeg_quality", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_model {
+        multipart_form = multipart_form.text("model", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_out_format {
+        multipart_form = multipart_form.text("out_format", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_output {
+        multipart_form = multipart_form.text("output", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_threshold {
+        multipart_form = multipart_form.text("threshold", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_url {
+        multipart_form = multipart_form.text("url", param_value.to_string());
+    }
+    req_builder = req_builder.multipart(multipart_form);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PostImageMatting200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PostImageMatting200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PostImageMattingError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

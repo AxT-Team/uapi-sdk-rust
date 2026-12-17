@@ -113,10 +113,13 @@ impl From<&str> for ContentType {
 
 pub mod default_api;
 pub mod aigc_api;
+pub mod ai_models_api;
+pub mod billing_api;
 pub mod clipzy_api;
 pub mod convert_api;
 pub mod daily_api;
 pub mod dictionary_api;
+pub mod food_api;
 pub mod game_api;
 pub mod image_api;
 pub mod misc_api;

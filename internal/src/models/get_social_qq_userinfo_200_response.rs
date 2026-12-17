@@ -65,14 +65,14 @@ pub struct GetSocialQqUserinfo200Response {
     pub qq: Option<String>,
     /// QQ等级。用户隐藏时返回 null
     #[serde(rename = "qq_level", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub qq_level: Option<Option<i32>>,
-    /// 注册时间（ISO 8601格式）
+    pub qq_level: Option<Option<serde_json::Value>>,
+    /// QQ 注册时间（ISO 8601 格式）
     #[serde(rename = "reg_time", skip_serializing_if = "Option::is_none")]
     pub reg_time: Option<String>,
     /// 性别
     #[serde(rename = "sex", skip_serializing_if = "Option::is_none")]
     pub sex: Option<String>,
-    /// 腾讯影视会员等级（可选）
+    /// 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略
     #[serde(rename = "video_vip_level", skip_serializing_if = "Option::is_none")]
     pub video_vip_level: Option<i32>,
     /// VIP等级

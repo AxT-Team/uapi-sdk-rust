@@ -46,7 +46,10 @@ pub struct GetSocialQqGroupinfo200Response {
     /// 群名称
     #[serde(rename = "group_name", skip_serializing_if = "Option::is_none")]
     pub group_name: Option<String>,
-    /// 加群链接（QR码URL）
+    /// 加群二维码图片 URL（内容同 `join_url`）
+    #[serde(rename = "join_qrcode", skip_serializing_if = "Option::is_none")]
+    pub join_qrcode: Option<String>,
+    /// 加群链接
     #[serde(rename = "join_url", skip_serializing_if = "Option::is_none")]
     pub join_url: Option<String>,
     /// 最后更新时间（ISO 8601格式）
@@ -83,6 +86,7 @@ impl GetSocialQqGroupinfo200Response {
             group_id: None,
             group_memo: None,
             group_name: None,
+            join_qrcode: None,
             join_url: None,
             last_updated: None,
             max_member_count: None,

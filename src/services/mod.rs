@@ -13,6 +13,172 @@ pub enum GetImageBingDailyResponse {
     Bytes(Vec<u8>),
 }
 #[derive(Debug, Clone)]
+pub struct AiAndModelsService<'a> {
+    pub(crate) client: &'a Client,
+}
+
+impl<'a> AiAndModelsService<'a> {
+/// 查询 AI 模型列表
+    #[instrument(skip(self, params))]
+    pub async fn get_ai_models(&self, params: GetAiModelsParams) -> Result<crate::models::GetAiModels200Response> {
+        let mut path = "/api/v1/ai/models".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params.q_query {
+            query.push(("q".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.provider_query {
+            query.push(("provider".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.type_query {
+            query.push(("type".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.modality_query {
+            query.push(("modality".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.capability_query {
+            query.push(("capability".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.sort_query {
+            query.push(("sort".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.order_query {
+            query.push(("order".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.page_query {
+            query.push(("page".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.limit_query {
+            query.push(("limit".to_string(), value.clone()));
+        }
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct GetAiModelsParams {
+    pub q_query: Option<String>,
+    pub provider_query: Option<String>,
+    pub type_query: Option<String>,
+    pub modality_query: Option<String>,
+    pub capability_query: Option<String>,
+    pub sort_query: Option<String>,
+    pub order_query: Option<String>,
+    pub page_query: Option<String>,
+    pub limit_query: Option<String>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetAiModelsParams {
+    pub fn new() -> Self {
+        Self {
+            q_query: None,
+            provider_query: None,
+            type_query: None,
+            modality_query: None,
+            capability_query: None,
+            sort_query: None,
+            order_query: None,
+            page_query: None,
+            limit_query: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn q_query(mut self, value: impl Into<String>) -> Self {
+        self.q_query = Some(value.into());
+        self
+    }
+    pub fn provider_query(mut self, value: impl Into<String>) -> Self {
+        self.provider_query = Some(value.into());
+        self
+    }
+    pub fn type_query(mut self, value: impl Into<String>) -> Self {
+        self.type_query = Some(value.into());
+        self
+    }
+    pub fn modality_query(mut self, value: impl Into<String>) -> Self {
+        self.modality_query = Some(value.into());
+        self
+    }
+    pub fn capability_query(mut self, value: impl Into<String>) -> Self {
+        self.capability_query = Some(value.into());
+        self
+    }
+    pub fn sort_query(mut self, value: impl Into<String>) -> Self {
+        self.sort_query = Some(value.into());
+        self
+    }
+    pub fn order_query(mut self, value: impl Into<String>) -> Self {
+        self.order_query = Some(value.into());
+        self
+    }
+    pub fn page_query(mut self, value: impl Into<String>) -> Self {
+        self.page_query = Some(value.into());
+        self
+    }
+    pub fn limit_query(mut self, value: impl Into<String>) -> Self {
+        self.limit_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
+#[derive(Debug, Clone)]
+pub struct BillingService<'a> {
+    pub(crate) client: &'a Client,
+}
+
+impl<'a> BillingService<'a> {
+/// 查询账户余额与配额快照
+    #[instrument(skip(self))]
+    pub async fn get_billing_balance(&self) -> Result<crate::models::GetBillingBalance200Response> {
+        let mut path = "/api/v1/billing/balance".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                None,
+            )
+            .await
+    }
+}
+
+#[derive(Debug, Clone)]
 pub struct ClipzyZaiXianJianTieBanService<'a> {
     pub(crate) client: &'a Client,
 }
@@ -488,6 +654,38 @@ impl<'a> DictionaryService<'a> {
         if let Some(value) = &params.lang_query {
             query.push(("lang".to_string(), value.clone()));
         }
+        if let Some(value) = &params.engine_query {
+            query.push(("engine".to_string(), value.clone()));
+        }
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+/// 词典推荐语
+    #[instrument(skip(self, params))]
+    pub async fn get_dictionary_suggest(&self, params: GetDictionarySuggestParams) -> Result<crate::models::GetDictionarySuggest200Response> {
+        let mut path = "/api/v1/dictionary/suggest".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        query.push(("q".to_string(), params.q_query.clone()));
+        if let Some(value) = &params.limit_query {
+            query.push(("limit".to_string(), value.clone()));
+        }
         if let Some(value) = &params._t {
             query.push(("_t".to_string(), value.clone()));
         }
@@ -544,6 +742,7 @@ impl GetDictionaryAudioParams {
 pub struct GetDictionaryLookupParams {
     pub word_query: String,
     pub lang_query: Option<String>,
+    pub engine_query: Option<String>,
     pub disable_cache: Option<bool>,
     pub _t: Option<String>,
 }
@@ -553,6 +752,7 @@ impl GetDictionaryLookupParams {
         Self {
             word_query: word_query.into(),
             lang_query: None,
+            engine_query: None,
             disable_cache: None,
             _t: None,
         }
@@ -560,6 +760,276 @@ impl GetDictionaryLookupParams {
     pub fn lang_query(mut self, value: impl Into<String>) -> Self {
         self.lang_query = Some(value.into());
         self
+    }
+    pub fn engine_query(mut self, value: impl Into<String>) -> Self {
+        self.engine_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct GetDictionarySuggestParams {
+    pub q_query: String,
+    pub limit_query: Option<String>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetDictionarySuggestParams {
+    pub fn new(q_query: impl Into<String>) -> Self {
+        Self {
+            q_query: q_query.into(),
+            limit_query: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn limit_query(mut self, value: impl Into<String>) -> Self {
+        self.limit_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
+#[derive(Debug, Clone)]
+pub struct FoodService<'a> {
+    pub(crate) client: &'a Client,
+}
+
+impl<'a> FoodService<'a> {
+/// 食材搜索
+    #[instrument(skip(self, params))]
+    pub async fn get_food_ingredient(&self, params: GetFoodIngredientParams) -> Result<crate::models::GetFoodIngredient200Response> {
+        let mut path = "/api/v1/food/ingredient".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        query.push(("keyword".to_string(), params.keyword_query.clone()));
+        if let Some(value) = &params.page_query {
+            query.push(("page".to_string(), value.clone()));
+        }
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+/// 食材营养详情
+    #[instrument(skip(self, params))]
+    pub async fn get_food_ingredient_detail(&self, params: GetFoodIngredientDetailParams) -> Result<crate::models::GetFoodIngredientDetail200Response> {
+        let mut path = "/api/v1/food/ingredient/detail".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params.name_query {
+            query.push(("name".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.code_query {
+            query.push(("code".to_string(), value.clone()));
+        }
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+/// 菜谱搜索
+    #[instrument(skip(self, params))]
+    pub async fn get_food_recipe(&self, params: GetFoodRecipeParams) -> Result<crate::models::GetFoodRecipe200Response> {
+        let mut path = "/api/v1/food/recipe".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        query.push(("keyword".to_string(), params.keyword_query.clone()));
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+/// 菜谱详情
+    #[instrument(skip(self, params))]
+    pub async fn get_food_recipe_detail(&self, params: GetFoodRecipeDetailParams) -> Result<crate::models::GetFoodRecipeDetail200Response> {
+        let mut path = "/api/v1/food/recipe/detail".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        query.push(("id".to_string(), params.id_query.clone()));
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct GetFoodIngredientParams {
+    pub keyword_query: String,
+    pub page_query: Option<String>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetFoodIngredientParams {
+    pub fn new(keyword_query: impl Into<String>) -> Self {
+        Self {
+            keyword_query: keyword_query.into(),
+            page_query: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn page_query(mut self, value: impl Into<String>) -> Self {
+        self.page_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct GetFoodIngredientDetailParams {
+    pub name_query: Option<String>,
+    pub code_query: Option<String>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetFoodIngredientDetailParams {
+    pub fn new() -> Self {
+        Self {
+            name_query: None,
+            code_query: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn name_query(mut self, value: impl Into<String>) -> Self {
+        self.name_query = Some(value.into());
+        self
+    }
+    pub fn code_query(mut self, value: impl Into<String>) -> Self {
+        self.code_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct GetFoodRecipeParams {
+    pub keyword_query: String,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetFoodRecipeParams {
+    pub fn new(keyword_query: impl Into<String>) -> Self {
+        Self {
+            keyword_query: keyword_query.into(),
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct GetFoodRecipeDetailParams {
+    pub id_query: String,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetFoodRecipeDetailParams {
+    pub fn new(id_query: impl Into<String>) -> Self {
+        Self {
+            id_query: id_query.into(),
+            disable_cache: None,
+            _t: None,
+        }
     }
     pub fn disable_cache(mut self, value: bool) -> Self {
         self.disable_cache = Some(value);
@@ -595,6 +1065,32 @@ impl<'a> GameService<'a> {
                 query,
                 body,
                 None,
+            )
+            .await
+    }
+/// 查询 MC 基岩版服务器
+    #[instrument(skip(self, params))]
+    pub async fn get_game_minecraft_bedrockstatus(&self, params: GetGameMinecraftBedrockstatusParams) -> Result<crate::models::GetGameMinecraftBedrockstatus200Response> {
+        let mut path = "/api/v1/game/minecraft/bedrockstatus".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        query.push(("server".to_string(), params.server_query.clone()));
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
             )
             .await
     }
@@ -812,6 +1308,31 @@ impl<'a> GameService<'a> {
     }
 }
 
+
+#[derive(Debug, Clone)]
+pub struct GetGameMinecraftBedrockstatusParams {
+    pub server_query: String,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetGameMinecraftBedrockstatusParams {
+    pub fn new(server_query: impl Into<String>) -> Self {
+        Self {
+            server_query: server_query.into(),
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
 
 #[derive(Debug, Clone)]
 pub struct GetGameMinecraftHistoryidParams {
@@ -1092,6 +1613,9 @@ impl<'a> ImageService<'a> {
         if let Some(value) = &params.resolution_query {
             query.push(("resolution".to_string(), value.clone()));
         }
+        if let Some(value) = &params.market_query {
+            query.push(("market".to_string(), value.clone()));
+        }
         if let Some(value) = &params.format_query {
             query.push(("format".to_string(), value.clone()));
         }
@@ -1370,6 +1894,32 @@ impl<'a> ImageService<'a> {
             )
             .await
     }
+/// 图片抠图（背景移除）
+    #[instrument(skip(self, params))]
+    pub async fn post_image_matting(&self, params: PostImageMattingParams) -> Result<crate::models::PostImageMatting200Response> {
+        let mut path = "/api/v1/image/matting".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = params.body.clone();
+        self.client
+            .request_multipart_json(
+                Method::POST,
+                &path,
+                headers,
+                query,
+                body,
+                &["file",],
+                params.disable_cache,
+            )
+            .await
+    }
 /// 生成摸摸头GIF
     #[instrument(skip(self, params))]
     pub async fn post_image_motou(&self, params: PostImageMotouParams) -> Result<Vec<u8>> {
@@ -1571,6 +2121,7 @@ pub struct GetImageBingDailyParams {
     pub date_query: Option<String>,
     pub random_query: Option<String>,
     pub resolution_query: Option<String>,
+    pub market_query: Option<String>,
     pub format_query: Option<String>,
     pub disable_cache: Option<bool>,
     pub _t: Option<String>,
@@ -1582,6 +2133,7 @@ impl GetImageBingDailyParams {
             date_query: None,
             random_query: None,
             resolution_query: None,
+            market_query: None,
             format_query: None,
             disable_cache: None,
             _t: None,
@@ -1597,6 +2149,10 @@ impl GetImageBingDailyParams {
     }
     pub fn resolution_query(mut self, value: impl Into<String>) -> Self {
         self.resolution_query = Some(value.into());
+        self
+    }
+    pub fn market_query(mut self, value: impl Into<String>) -> Self {
+        self.market_query = Some(value.into());
         self
     }
     pub fn format_query(mut self, value: impl Into<String>) -> Self {
@@ -1919,6 +2475,35 @@ impl PostImageFrombase64Params {
 }
 
 #[derive(Debug, Clone)]
+pub struct PostImageMattingParams {
+    pub body: Option<Value>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl PostImageMattingParams {
+    pub fn new() -> Self {
+        Self {
+            body: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+    pub fn body(mut self, value: Value) -> Self {
+        self.body = Some(value);
+        self
+    }
+}
+
+#[derive(Debug, Clone)]
 pub struct PostImageMotouParams {
     pub body: Option<Value>,
     pub disable_cache: Option<bool>,
@@ -2207,6 +2792,9 @@ impl<'a> MiscService<'a> {
         }
         if let Some(value) = &params.holiday_type_query {
             query.push(("holiday_type".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.region_query {
+            query.push(("region".to_string(), value.clone()));
         }
         if let Some(value) = &params.include_nearby_query {
             query.push(("include_nearby".to_string(), value.clone()));
@@ -2526,6 +3114,9 @@ impl<'a> MiscService<'a> {
         if let Some(value) = &params.phone_query {
             query.push(("phone".to_string(), value.clone()));
         }
+        if let Some(value) = &params.refresh_query {
+            query.push(("refresh".to_string(), value.clone()));
+        }
         if let Some(value) = &params._t {
             query.push(("_t".to_string(), value.clone()));
         }
@@ -2790,6 +3381,7 @@ pub struct GetMiscHolidayCalendarParams {
     pub year_query: Option<String>,
     pub timezone_query: Option<String>,
     pub holiday_type_query: Option<String>,
+    pub region_query: Option<String>,
     pub include_nearby_query: Option<String>,
     pub nearby_limit_query: Option<String>,
     pub exclude_past_query: Option<String>,
@@ -2805,6 +3397,7 @@ impl GetMiscHolidayCalendarParams {
             year_query: None,
             timezone_query: None,
             holiday_type_query: None,
+            region_query: None,
             include_nearby_query: None,
             nearby_limit_query: None,
             exclude_past_query: None,
@@ -2830,6 +3423,10 @@ impl GetMiscHolidayCalendarParams {
     }
     pub fn holiday_type_query(mut self, value: impl Into<String>) -> Self {
         self.holiday_type_query = Some(value.into());
+        self
+    }
+    pub fn region_query(mut self, value: impl Into<String>) -> Self {
+        self.region_query = Some(value.into());
         self
     }
     pub fn include_nearby_query(mut self, value: impl Into<String>) -> Self {
@@ -3138,6 +3735,7 @@ pub struct GetMiscTrackingQueryParams {
     pub tracking_number_query: String,
     pub carrier_code_query: Option<String>,
     pub phone_query: Option<String>,
+    pub refresh_query: Option<String>,
     pub disable_cache: Option<bool>,
     pub _t: Option<String>,
 }
@@ -3148,6 +3746,7 @@ impl GetMiscTrackingQueryParams {
             tracking_number_query: tracking_number_query.into(),
             carrier_code_query: None,
             phone_query: None,
+            refresh_query: None,
             disable_cache: None,
             _t: None,
         }
@@ -3158,6 +3757,10 @@ impl GetMiscTrackingQueryParams {
     }
     pub fn phone_query(mut self, value: impl Into<String>) -> Self {
         self.phone_query = Some(value.into());
+        self
+    }
+    pub fn refresh_query(mut self, value: impl Into<String>) -> Self {
+        self.refresh_query = Some(value.into());
         self
     }
     pub fn disable_cache(mut self, value: bool) -> Self {
@@ -3915,6 +4518,102 @@ impl<'a> PoemService<'a> {
             )
             .await
     }
+/// 每日一言
+    #[instrument(skip(self, params))]
+    pub async fn get_saying_daily(&self, params: GetSayingDailyParams) -> Result<crate::models::GetSayingDaily200Response> {
+        let mut path = "/api/v1/saying/daily".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params.source_query {
+            query.push(("source".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.category_query {
+            query.push(("category".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.tag_query {
+            query.push(("tag".to_string(), value.clone()));
+        }
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+/// 一言语料库目录
+    #[instrument(skip(self, params))]
+    pub async fn get_saying_list(&self, params: GetSayingListParams) -> Result<crate::models::GetSayingList200Response> {
+        let mut path = "/api/v1/saying/list".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params.source_query {
+            query.push(("source".to_string(), value.clone()));
+        }
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+/// 按当前时段推荐一言
+    #[instrument(skip(self, params))]
+    pub async fn get_saying_moment(&self, params: GetSayingMomentParams) -> Result<crate::models::GetSayingMoment200Response> {
+        let mut path = "/api/v1/saying/moment".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params.source_query {
+            query.push(("source".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.category_query {
+            query.push(("category".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.tag_query {
+            query.push(("tag".to_string(), value.clone()));
+        }
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
 /// 一言（随机/每日/场景/此刻）
     #[instrument(skip(self, params))]
     pub async fn get_saying_random(&self, params: GetSayingRandomParams) -> Result<crate::models::GetSayingRandom200Response> {
@@ -3955,8 +4654,181 @@ impl<'a> PoemService<'a> {
             )
             .await
     }
+/// 按场景推荐一言
+    #[instrument(skip(self, params))]
+    pub async fn get_saying_recommend(&self, params: GetSayingRecommendParams) -> Result<crate::models::GetSayingRecommend200Response> {
+        let mut path = "/api/v1/saying/recommend".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params.scene_query {
+            query.push(("scene".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.source_query {
+            query.push(("source".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.category_query {
+            query.push(("category".to_string(), value.clone()));
+        }
+        if let Some(value) = &params.tag_query {
+            query.push(("tag".to_string(), value.clone()));
+        }
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+/// 按文本关键词匹配一言
+    #[instrument(skip(self, params))]
+    pub async fn post_saying_match(&self, params: PostSayingMatchParams) -> Result<crate::models::PostSayingMatch200Response> {
+        let mut path = "/api/v1/saying/match".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = params.body.clone();
+        self.client
+            .request_json(
+                Method::POST,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
 }
 
+
+#[derive(Debug, Clone)]
+pub struct GetSayingDailyParams {
+    pub source_query: Option<String>,
+    pub category_query: Option<String>,
+    pub tag_query: Option<String>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetSayingDailyParams {
+    pub fn new() -> Self {
+        Self {
+            source_query: None,
+            category_query: None,
+            tag_query: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn source_query(mut self, value: impl Into<String>) -> Self {
+        self.source_query = Some(value.into());
+        self
+    }
+    pub fn category_query(mut self, value: impl Into<String>) -> Self {
+        self.category_query = Some(value.into());
+        self
+    }
+    pub fn tag_query(mut self, value: impl Into<String>) -> Self {
+        self.tag_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct GetSayingListParams {
+    pub source_query: Option<String>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetSayingListParams {
+    pub fn new() -> Self {
+        Self {
+            source_query: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn source_query(mut self, value: impl Into<String>) -> Self {
+        self.source_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct GetSayingMomentParams {
+    pub source_query: Option<String>,
+    pub category_query: Option<String>,
+    pub tag_query: Option<String>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetSayingMomentParams {
+    pub fn new() -> Self {
+        Self {
+            source_query: None,
+            category_query: None,
+            tag_query: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn source_query(mut self, value: impl Into<String>) -> Self {
+        self.source_query = Some(value.into());
+        self
+    }
+    pub fn category_query(mut self, value: impl Into<String>) -> Self {
+        self.category_query = Some(value.into());
+        self
+    }
+    pub fn tag_query(mut self, value: impl Into<String>) -> Self {
+        self.tag_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
 
 #[derive(Debug, Clone)]
 pub struct GetSayingRandomParams {
@@ -4007,6 +4879,82 @@ impl GetSayingRandomParams {
     }
     pub fn _t(mut self, value: impl Into<String>) -> Self {
         self._t = Some(value.into());
+        self
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct GetSayingRecommendParams {
+    pub scene_query: Option<String>,
+    pub source_query: Option<String>,
+    pub category_query: Option<String>,
+    pub tag_query: Option<String>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetSayingRecommendParams {
+    pub fn new() -> Self {
+        Self {
+            scene_query: None,
+            source_query: None,
+            category_query: None,
+            tag_query: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn scene_query(mut self, value: impl Into<String>) -> Self {
+        self.scene_query = Some(value.into());
+        self
+    }
+    pub fn source_query(mut self, value: impl Into<String>) -> Self {
+        self.source_query = Some(value.into());
+        self
+    }
+    pub fn category_query(mut self, value: impl Into<String>) -> Self {
+        self.category_query = Some(value.into());
+        self
+    }
+    pub fn tag_query(mut self, value: impl Into<String>) -> Self {
+        self.tag_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct PostSayingMatchParams {
+    pub body: Option<Value>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl PostSayingMatchParams {
+    pub fn new() -> Self {
+        Self {
+            body: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+    pub fn body(mut self, value: Value) -> Self {
+        self.body = Some(value);
         self
     }
 }
@@ -4873,6 +5821,56 @@ pub struct StatusService<'a> {
 }
 
 impl<'a> StatusService<'a> {
+/// 获取应用版本信息
+    #[instrument(skip(self))]
+    pub async fn get_status_info(&self) -> Result<crate::models::GetStatusInfo200Response> {
+        let mut path = "/api/v1/status/info".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                None,
+            )
+            .await
+    }
+/// 获取公开状态概览
+    #[instrument(skip(self, params))]
+    pub async fn get_status_overview(&self, params: GetStatusOverviewParams) -> Result<crate::models::GetStatusOverview200Response> {
+        let mut path = "/api/v1/status/overview".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params.days_query {
+            query.push(("days".to_string(), value.clone()));
+        }
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = None;
+        self.client
+            .request_json(
+                Method::GET,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
 /// 限流状态
     #[instrument(skip(self, params))]
     pub async fn get_status_ratelimit(&self, params: GetStatusRatelimitParams) -> Result<crate::models::GetStatusRatelimit200Response> {
@@ -4929,6 +5927,36 @@ impl<'a> StatusService<'a> {
                 params.disable_cache,
             )
             .await
+    }
+}
+
+
+#[derive(Debug, Clone)]
+pub struct GetStatusOverviewParams {
+    pub days_query: Option<String>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl GetStatusOverviewParams {
+    pub fn new() -> Self {
+        Self {
+            days_query: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn days_query(mut self, value: impl Into<String>) -> Self {
+        self.days_query = Some(value.into());
+        self
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
     }
 }
 
@@ -6100,6 +7128,67 @@ impl PostWebTomarkdownAsyncParams {
     }
     pub fn _t(mut self, value: impl Into<String>) -> Self {
         self._t = Some(value.into());
+        self
+    }
+}
+#[derive(Debug, Clone)]
+pub struct DaiMaZhiXingService<'a> {
+    pub(crate) client: &'a Client,
+}
+
+impl<'a> DaiMaZhiXingService<'a> {
+/// 在线运行代码
+    #[instrument(skip(self, params))]
+    pub async fn post_execution_run(&self, params: PostExecutionRunParams) -> Result<crate::models::PostExecutionRun200Response> {
+        let mut path = "/api/v1/execution/run".to_string();
+
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &params._t {
+            query.push(("_t".to_string(), value.clone()));
+        }
+        let query = if query.is_empty() { None } else { Some(query) };
+
+        let mut extra_headers = HeaderMap::new();
+        let headers = if extra_headers.is_empty() { None } else { Some(extra_headers) };
+        let body = params.body.clone();
+        self.client
+            .request_json(
+                Method::POST,
+                &path,
+                headers,
+                query,
+                body,
+                params.disable_cache,
+            )
+            .await
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct PostExecutionRunParams {
+    pub body: Option<Value>,
+    pub disable_cache: Option<bool>,
+    pub _t: Option<String>,
+}
+
+impl PostExecutionRunParams {
+    pub fn new() -> Self {
+        Self {
+            body: None,
+            disable_cache: None,
+            _t: None,
+        }
+    }
+    pub fn disable_cache(mut self, value: bool) -> Self {
+        self.disable_cache = Some(value);
+        self
+    }
+    pub fn _t(mut self, value: impl Into<String>) -> Self {
+        self._t = Some(value.into());
+        self
+    }
+    pub fn body(mut self, value: Value) -> Self {
+        self.body = Some(value);
         self
     }
 }

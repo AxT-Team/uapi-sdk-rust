@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// PostTextMarkdownToHtml400ResponseOneOf : 请求体格式错误
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostTextMarkdownToHtml400ResponseOneOf {
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
@@ -20,6 +21,7 @@ pub struct PostTextMarkdownToHtml400ResponseOneOf {
 }
 
 impl PostTextMarkdownToHtml400ResponseOneOf {
+    /// 请求体格式错误
     pub fn new() -> PostTextMarkdownToHtml400ResponseOneOf {
         PostTextMarkdownToHtml400ResponseOneOf {
             code: None,

@@ -172,7 +172,7 @@ pub enum PostMiscDateDiffError {
 }
 
 
-/// 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+/// 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
 pub async fn get_history_programmer(configuration: &configuration::Configuration, month: i32, day: i32) -> Result<models::GetHistoryProgrammer200Response, Error<GetHistoryProgrammerError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_month = month;
@@ -212,7 +212,7 @@ pub async fn get_history_programmer(configuration: &configuration::Configuration
     }
 }
 
-/// 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+/// 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
 pub async fn get_history_programmer_today(configuration: &configuration::Configuration, ) -> Result<models::GetHistoryProgrammerToday200Response, Error<GetHistoryProgrammerTodayError>> {
 
     let uri_str = format!("{}/history/programmer/today", configuration.base_path);
@@ -312,13 +312,14 @@ pub async fn get_misc_district(configuration: &configuration::Configuration, key
 }
 
 /// 查询指定日期、月份或年份的万年历与节假日信息。  ## 功能概述 这个接口支持三种查询方式：按天（`date`）、按月（`month`）和按年（`year`）。调用时三者选一个传入即可。  如果你只关心某一类事件，可以通过 `holiday_type` 进行筛选，例如只看法定休假/调休、公历节日、农历节日或节气。  在 `date` 模式下，传 `include_nearby=true` 可以额外返回该日期前后最近的节日；返回数量由 `nearby_limit` 控制，默认 7，最大 30。  如果你只想保留今天和之后的节日，可以再传 `exclude_past=true` 过滤已经过去的节日。
-pub async fn get_misc_holiday_calendar(configuration: &configuration::Configuration, date: Option<&str>, month: Option<&str>, year: Option<&str>, timezone: Option<&str>, holiday_type: Option<&str>, include_nearby: Option<bool>, nearby_limit: Option<i32>, exclude_past: Option<bool>) -> Result<models::GetMiscHolidayCalendar200Response, Error<GetMiscHolidayCalendarError>> {
+pub async fn get_misc_holiday_calendar(configuration: &configuration::Configuration, date: Option<&str>, month: Option<&str>, year: Option<&str>, timezone: Option<&str>, holiday_type: Option<&str>, region: Option<&str>, include_nearby: Option<bool>, nearby_limit: Option<i32>, exclude_past: Option<bool>) -> Result<models::GetMiscHolidayCalendar200Response, Error<GetMiscHolidayCalendarError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_date = date;
     let p_query_month = month;
     let p_query_year = year;
     let p_query_timezone = timezone;
     let p_query_holiday_type = holiday_type;
+    let p_query_region = region;
     let p_query_include_nearby = include_nearby;
     let p_query_nearby_limit = nearby_limit;
     let p_query_exclude_past = exclude_past;
@@ -340,6 +341,9 @@ pub async fn get_misc_holiday_calendar(configuration: &configuration::Configurat
     }
     if let Some(ref param_value) = p_query_holiday_type {
         req_builder = req_builder.query(&[("holiday_type", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_region {
+        req_builder = req_builder.query(&[("region", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_include_nearby {
         req_builder = req_builder.query(&[("include_nearby", &param_value.to_string())]);
@@ -379,7 +383,7 @@ pub async fn get_misc_holiday_calendar(configuration: &configuration::Configurat
     }
 }
 
-/// 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+/// 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。  > [!NOTE] > 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
 pub async fn get_misc_hotboard(configuration: &configuration::Configuration, r#type: &str, time: Option<i64>, keyword: Option<&str>, time_start: Option<i64>, time_end: Option<i64>, limit: Option<i32>) -> Result<models::GetMiscHotboard200Response, Error<GetMiscHotboardError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_type = r#type;
@@ -572,7 +576,7 @@ pub async fn get_misc_movie_rating_rank(configuration: &configuration::Configura
     }
 }
 
-/// 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+/// 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
 pub async fn get_misc_phoneinfo(configuration: &configuration::Configuration, phone: &str) -> Result<models::GetMiscPhoneinfo200Response, Error<GetMiscPhoneinfoError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_phone = phone;
@@ -782,11 +786,12 @@ pub async fn get_misc_tracking_detect(configuration: &configuration::Configurati
 }
 
 /// 买了东西想知道快递到哪儿了？这个接口帮你实时追踪物流状态。  ## 功能概述 提供一个快递单号，系统会自动识别快递公司并返回完整的物流轨迹信息。这个接口目前可以查询中通、圆通、韵达、申通、极兔、顺丰、京东、EMS、德邦等主流快递公司的物流信息。  ## 使用须知 - **自动识别**：不知道是哪家快递？系统会根据单号规则自动识别快递公司（推荐使用） - **手动指定**：如果已知快递公司，可以传递 `carrier_code` 参数，查询速度会更快 - **手机尾号验证**：顺丰等部分快递公司需要验证收件人手机尾号才能查询详细物流，如果返回 `暂无物流信息`，建议尝试传入 `phone` 参数 - **查询时效**：物流信息实时查询，响应时间通常在1-2秒内
-pub async fn get_misc_tracking_query(configuration: &configuration::Configuration, tracking_number: &str, carrier_code: Option<&str>, phone: Option<&str>) -> Result<models::GetMiscTrackingQuery200Response, Error<GetMiscTrackingQueryError>> {
+pub async fn get_misc_tracking_query(configuration: &configuration::Configuration, tracking_number: &str, carrier_code: Option<&str>, phone: Option<&str>, refresh: Option<bool>) -> Result<models::GetMiscTrackingQuery200Response, Error<GetMiscTrackingQueryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_tracking_number = tracking_number;
     let p_query_carrier_code = carrier_code;
     let p_query_phone = phone;
+    let p_query_refresh = refresh;
 
     let uri_str = format!("{}/misc/tracking/query", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -797,6 +802,9 @@ pub async fn get_misc_tracking_query(configuration: &configuration::Configuratio
     }
     if let Some(ref param_value) = p_query_phone {
         req_builder = req_builder.query(&[("phone", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_refresh {
+        req_builder = req_builder.query(&[("refresh", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -827,7 +835,7 @@ pub async fn get_misc_tracking_query(configuration: &configuration::Configuratio
     }
 }
 
-/// 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
+/// 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
 pub async fn get_misc_weather(configuration: &configuration::Configuration, city: Option<&str>, adcode: Option<&str>, extended: Option<bool>, forecast: Option<bool>, hourly: Option<bool>, minutely: Option<bool>, indices: Option<bool>, lang: Option<&str>) -> Result<models::GetMiscWeather200Response, Error<GetMiscWeatherError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_city = city;

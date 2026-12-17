@@ -11,12 +11,15 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// GetMiscWeather200ResponseMinutelyPrecip : 分钟级降水预报（minutely=true 时返回，仅国内城市可用，精确到2分钟）
+/// GetMiscWeather200ResponseMinutelyPrecip : 分钟级降水预报（minutely=true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetMiscWeather200ResponseMinutelyPrecip {
-    /// 精确到2分钟的数据点
+    /// 分钟级降水数据点，相邻点间隔见 granularity_minutes
     #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
     pub data: Option<Vec<models::GetMiscWeather200ResponseMinutelyPrecipDataInner>>,
+    /// 相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟
+    #[serde(rename = "granularity_minutes", skip_serializing_if = "Option::is_none")]
+    pub granularity_minutes: Option<f64>,
     /// 降水描述
     #[serde(rename = "summary", skip_serializing_if = "Option::is_none")]
     pub summary: Option<String>,
@@ -26,10 +29,11 @@ pub struct GetMiscWeather200ResponseMinutelyPrecip {
 }
 
 impl GetMiscWeather200ResponseMinutelyPrecip {
-    /// 分钟级降水预报（minutely=true 时返回，仅国内城市可用，精确到2分钟）
+    /// 分钟级降水预报（minutely=true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
     pub fn new() -> GetMiscWeather200ResponseMinutelyPrecip {
         GetMiscWeather200ResponseMinutelyPrecip {
             data: None,
+            granularity_minutes: None,
             summary: None,
             update_time: None,
         }

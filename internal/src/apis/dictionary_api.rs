@@ -35,6 +35,15 @@ pub enum GetDictionaryLookupError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_dictionary_suggest`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetDictionarySuggestError {
+    Status400(),
+    Status502(models::GetDictionarySuggest502Response),
+    UnknownValue(serde_json::Value),
+}
+
 
 /// 光看音标不知道怎么读？用这个接口为单词配上纯正的真人发音，并且支持英式与美式两种口音自由切换。  ## 功能概述 只需传入单词文本和所需的口音类型，接口就会直接响应 `.mp3` 格式的二进制音频流。你可以直接把接口地址塞进前端的 `<audio>` 标签里播放，或者将其下载保存为本地音频文件。另外，“单词查询”接口中返回的 `audio` 字段，实际上也就是直接拼装好的本接口地址。  ## 使用须知 > [!NOTE] > 本接口成功调用时返回的是 `audio/mpeg` 格式的二进制音频流，而不是常规的 JSON。如果在代码里使用 Fetch 或 Axios 调用并处理返回数据，请务必以 `blob` 或 `arraybuffer` 的形式接收响应内容。
 pub async fn get_dictionary_audio(configuration: &configuration::Configuration, word: &str, accent: Option<&str>) -> Result<reqwest::Response, Error<GetDictionaryAudioError>> {
@@ -68,10 +77,11 @@ pub async fn get_dictionary_audio(configuration: &configuration::Configuration, 
 }
 
 /// 想在自己的背单词应用、阅读插件或聊天机器人里加个查词功能？输入一个英文单词，就能立刻拿到一本详尽的“微型词典”。  ## 功能概述 传入你要查询的英文单词，接口会返回一整份全方位的词条数据。数据结构是高度动态的——如果某个单词没有常见词组或近义词，对应的字段会自动省略，方便前端精简渲染。  ## 返回内容涵盖 - **音标与发音** (`phonetics`)：包含英式（UK）与美式（US）音标，以及可直接在前端播放的发音音频链接。 - **中文释义** (`definitions`)：按词性归类的中文翻译。 - **英英释义** (`english_definitions`)：英文原汁原味的解释及附带的短例句。 - **词形变化** (`word_forms`)：复数、过去式、比较级等形态转换。 - **词组与近义词** (`phrases` / `synonyms`)：常见的搭配词组，以及按词性归类的近义词。 - **双语例句** (`examples`)：真实语境下的中英双语例句。
-pub async fn get_dictionary_lookup(configuration: &configuration::Configuration, word: &str, lang: Option<&str>) -> Result<models::GetDictionaryLookup200Response, Error<GetDictionaryLookupError>> {
+pub async fn get_dictionary_lookup(configuration: &configuration::Configuration, word: &str, lang: Option<&str>, engine: Option<&str>) -> Result<models::GetDictionaryLookup200Response, Error<GetDictionaryLookupError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_word = word;
     let p_query_lang = lang;
+    let p_query_engine = engine;
 
     let uri_str = format!("{}/dictionary/lookup", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -79,6 +89,9 @@ pub async fn get_dictionary_lookup(configuration: &configuration::Configuration,
     req_builder = req_builder.query(&[("word", &p_query_word.to_string())]);
     if let Some(ref param_value) = p_query_lang {
         req_builder = req_builder.query(&[("lang", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_engine {
+        req_builder = req_builder.query(&[("engine", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -105,6 +118,48 @@ pub async fn get_dictionary_lookup(configuration: &configuration::Configuration,
     } else {
         let content = resp.text().await?;
         let entity: Option<GetDictionaryLookupError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+pub async fn get_dictionary_suggest(configuration: &configuration::Configuration, q: &str, limit: Option<i32>) -> Result<models::GetDictionarySuggest200Response, Error<GetDictionarySuggestError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_q = q;
+    let p_query_limit = limit;
+
+    let uri_str = format!("{}/dictionary/suggest", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("q", &p_query_q.to_string())]);
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetDictionarySuggest200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetDictionarySuggest200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetDictionarySuggestError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

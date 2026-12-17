@@ -5,7 +5,12 @@ All URIs are relative to *https://uapis.cn*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_saying**](PoemApi.md#get_saying) | **GET** /saying | 一言
+[**get_saying_daily**](PoemApi.md#get_saying_daily) | **GET** /saying/daily | 每日一言
+[**get_saying_list**](PoemApi.md#get_saying_list) | **GET** /saying/list | 一言语料库目录
+[**get_saying_moment**](PoemApi.md#get_saying_moment) | **GET** /saying/moment | 按当前时段推荐一言
 [**get_saying_random**](PoemApi.md#get_saying_random) | **GET** /saying/random | 一言（随机/每日/场景/此刻）
+[**get_saying_recommend**](PoemApi.md#get_saying_recommend) | **GET** /saying/recommend | 按场景推荐一言
+[**post_saying_match**](PoemApi.md#post_saying_match) | **POST** /saying/match | 按文本关键词匹配一言
 
 
 
@@ -23,6 +28,100 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**models::GetSaying200Response**](get_saying_200_response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_saying_daily
+
+> models::GetSayingDaily200Response get_saying_daily(source, category, tag)
+每日一言
+
+返回与当前日期及调用凭证绑定的确定性每日语料。
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**source** | Option<**String**> | 语料库来源过滤，支持逗号分隔多个值。 |  |
+**category** | Option<**String**> | 语料分类过滤，支持逗号分隔多个值。 |  |
+**tag** | Option<**String**> | 语料标签过滤，支持逗号分隔多个值。 |  |
+
+### Return type
+
+[**models::GetSayingDaily200Response**](get_saying_daily_200_response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_saying_list
+
+> models::GetSayingList200Response get_saying_list(source)
+一言语料库目录
+
+返回可用的语料库、分类与标签目录。
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**source** | Option<**String**> | 按语料库来源过滤，支持逗号分隔多个值。 |  |
+
+### Return type
+
+[**models::GetSayingList200Response**](get_saying_list_200_response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_saying_moment
+
+> models::GetSayingMoment200Response get_saying_moment(source, category, tag)
+按当前时段推荐一言
+
+根据当前时间段自动推荐贴合心境的语料。
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**source** | Option<**String**> | 语料库来源过滤，支持逗号分隔多个值。 |  |
+**category** | Option<**String**> | 语料分类过滤，支持逗号分隔多个值。 |  |
+**tag** | Option<**String**> | 语料标签过滤，支持逗号分隔多个值。 |  |
+
+### Return type
+
+[**models::GetSayingMoment200Response**](get_saying_moment_200_response.md)
 
 ### Authorization
 
@@ -65,6 +164,69 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_saying_recommend
+
+> models::GetSayingRecommend200Response get_saying_recommend(scene, source, category, tag)
+按场景推荐一言
+
+根据传入的场景参数（scene）推荐匹配的语料。
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**scene** | Option<**String**> | 推荐场景标识。 |  |
+**source** | Option<**String**> | 语料库来源过滤，支持逗号分隔多个值。 |  |
+**category** | Option<**String**> | 语料分类过滤，支持逗号分隔多个值。 |  |
+**tag** | Option<**String**> | 语料标签过滤，支持逗号分隔多个值。 |  |
+
+### Return type
+
+[**models::GetSayingRecommend200Response**](get_saying_recommend_200_response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## post_saying_match
+
+> models::PostSayingMatch200Response post_saying_match(post_saying_match_request)
+按文本关键词匹配一言
+
+按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**post_saying_match_request** | [**PostSayingMatchRequest**](PostSayingMatchRequest.md) |  | [required] |
+
+### Return type
+
+[**models::PostSayingMatch200Response**](post_saying_match_200_response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

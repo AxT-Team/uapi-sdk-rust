@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// PostTextMarkdownToPdf413ResponseOneOf : Markdown 文本过大
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostTextMarkdownToPdf413ResponseOneOf {
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
@@ -20,6 +21,7 @@ pub struct PostTextMarkdownToPdf413ResponseOneOf {
 }
 
 impl PostTextMarkdownToPdf413ResponseOneOf {
+    /// Markdown 文本过大
     pub fn new() -> PostTextMarkdownToPdf413ResponseOneOf {
         PostTextMarkdownToPdf413ResponseOneOf {
             code: None,

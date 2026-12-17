@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GetWebTomarkdownAsyncStatus200ResponseAnyOf1 : 任务处理中
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetWebTomarkdownAsyncStatus200ResponseAnyOf1 {
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
@@ -32,6 +33,7 @@ pub struct GetWebTomarkdownAsyncStatus200ResponseAnyOf1 {
 }
 
 impl GetWebTomarkdownAsyncStatus200ResponseAnyOf1 {
+    /// 任务处理中
     pub fn new() -> GetWebTomarkdownAsyncStatus200ResponseAnyOf1 {
         GetWebTomarkdownAsyncStatus200ResponseAnyOf1 {
             created_at: None,

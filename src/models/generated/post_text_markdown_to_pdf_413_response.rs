@@ -14,13 +14,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PostTextMarkdownToPdf413Response {
-    Markdown(Box<models::Markdown>),
     PostTextMarkdownToPdf413ResponseOneOf(Box<models::PostTextMarkdownToPdf413ResponseOneOf>),
+    PostTextMarkdownToPdf413ResponseOneOf1(Box<models::PostTextMarkdownToPdf413ResponseOneOf1>),
 }
 
 impl Default for PostTextMarkdownToPdf413Response {
     fn default() -> Self {
-        Self::Markdown(Default::default())
+        Self::PostTextMarkdownToPdf413ResponseOneOf(Default::default())
     }
 }
 

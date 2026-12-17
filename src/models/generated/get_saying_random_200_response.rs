@@ -14,13 +14,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetSayingRandom200Response {
-    Random(Box<models::Random>),
-    DailyRecommendMoment(Box<models::DailyRecommendMoment>),
+    GetSayingRandom200ResponseOneOf(Box<models::GetSayingRandom200ResponseOneOf>),
+    GetSayingRandom200ResponseOneOf1(Box<models::GetSayingRandom200ResponseOneOf1>),
 }
 
 impl Default for GetSayingRandom200Response {
     fn default() -> Self {
-        Self::Random(Default::default())
+        Self::GetSayingRandom200ResponseOneOf(Default::default())
     }
 }
 

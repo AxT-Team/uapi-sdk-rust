@@ -23,12 +23,47 @@ pub enum GetSayingError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_saying_daily`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSayingDailyError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_saying_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSayingListError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_saying_moment`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSayingMomentError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_saying_random`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetSayingRandomError {
     Status400(models::GetSayingRandom400Response),
     Status404(models::GetSayingRandom404Response),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_saying_recommend`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSayingRecommendError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`post_saying_match`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PostSayingMatchError {
     UnknownValue(serde_json::Value),
 }
 
@@ -64,6 +99,142 @@ pub async fn get_saying(configuration: &configuration::Configuration, ) -> Resul
     } else {
         let content = resp.text().await?;
         let entity: Option<GetSayingError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// 返回与当前日期及调用凭证绑定的确定性每日语料。
+pub async fn get_saying_daily(configuration: &configuration::Configuration, source: Option<&str>, category: Option<&str>, tag: Option<&str>) -> Result<models::GetSayingDaily200Response, Error<GetSayingDailyError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_source = source;
+    let p_query_category = category;
+    let p_query_tag = tag;
+
+    let uri_str = format!("{}/saying/daily", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_source {
+        req_builder = req_builder.query(&[("source", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_category {
+        req_builder = req_builder.query(&[("category", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_tag {
+        req_builder = req_builder.query(&[("tag", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetSayingDaily200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetSayingDaily200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetSayingDailyError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// 返回可用的语料库、分类与标签目录。
+pub async fn get_saying_list(configuration: &configuration::Configuration, source: Option<&str>) -> Result<models::GetSayingList200Response, Error<GetSayingListError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_source = source;
+
+    let uri_str = format!("{}/saying/list", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_source {
+        req_builder = req_builder.query(&[("source", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetSayingList200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetSayingList200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetSayingListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// 根据当前时间段自动推荐贴合心境的语料。
+pub async fn get_saying_moment(configuration: &configuration::Configuration, source: Option<&str>, category: Option<&str>, tag: Option<&str>) -> Result<models::GetSayingMoment200Response, Error<GetSayingMomentError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_source = source;
+    let p_query_category = category;
+    let p_query_tag = tag;
+
+    let uri_str = format!("{}/saying/moment", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_source {
+        req_builder = req_builder.query(&[("source", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_category {
+        req_builder = req_builder.query(&[("category", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_tag {
+        req_builder = req_builder.query(&[("tag", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetSayingMoment200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetSayingMoment200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetSayingMomentError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -120,6 +291,96 @@ pub async fn get_saying_random(configuration: &configuration::Configuration, mod
     } else {
         let content = resp.text().await?;
         let entity: Option<GetSayingRandomError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// 根据传入的场景参数（scene）推荐匹配的语料。
+pub async fn get_saying_recommend(configuration: &configuration::Configuration, scene: Option<&str>, source: Option<&str>, category: Option<&str>, tag: Option<&str>) -> Result<models::GetSayingRecommend200Response, Error<GetSayingRecommendError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_scene = scene;
+    let p_query_source = source;
+    let p_query_category = category;
+    let p_query_tag = tag;
+
+    let uri_str = format!("{}/saying/recommend", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_scene {
+        req_builder = req_builder.query(&[("scene", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_source {
+        req_builder = req_builder.query(&[("source", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_category {
+        req_builder = req_builder.query(&[("category", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_tag {
+        req_builder = req_builder.query(&[("tag", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetSayingRecommend200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetSayingRecommend200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetSayingRecommendError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+pub async fn post_saying_match(configuration: &configuration::Configuration, post_saying_match_request: models::PostSayingMatchRequest) -> Result<models::PostSayingMatch200Response, Error<PostSayingMatchError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_post_saying_match_request = post_saying_match_request;
+
+    let uri_str = format!("{}/saying/match", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_post_saying_match_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PostSayingMatch200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PostSayingMatch200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PostSayingMatchError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

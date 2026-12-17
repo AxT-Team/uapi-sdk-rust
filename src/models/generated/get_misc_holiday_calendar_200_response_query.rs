@@ -32,6 +32,9 @@ pub struct GetMiscHolidayCalendar200ResponseQuery {
     /// 前后最近节日返回数量上限。
     #[serde(rename = "nearby_limit", skip_serializing_if = "Option::is_none")]
     pub nearby_limit: Option<i32>,
+    /// 节假日地区：CN（中国大陆）或 HK（香港）。
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
     /// 实际生效的时区。
     #[serde(rename = "timezone", skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
@@ -50,6 +53,7 @@ impl GetMiscHolidayCalendar200ResponseQuery {
             include_nearby: None,
             month: None,
             nearby_limit: None,
+            region: None,
             timezone: None,
             year: None,
         }

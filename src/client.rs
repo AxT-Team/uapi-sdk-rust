@@ -1,5 +1,5 @@
 use crate::errors::{ApiErrorBody, Error, RateLimitPolicyEntry, RateLimitStateEntry, ResponseMeta};
-use crate::services::{ClipzyZaiXianJianTieBanService,ConvertService,DailyService,DictionaryService,GameService,ImageService,MiscService,NetworkService,PoemService,RandomService,SocialService,StatusService,TextService,TranslateService,WebparseService,MinGanCiShiBieService,ZhiNengSouSuoService,ShuiYinYuAigcBiaoShiService
+use crate::services::{AiAndModelsService,BillingService,ClipzyZaiXianJianTieBanService,ConvertService,DailyService,DictionaryService,FoodService,GameService,ImageService,MiscService,NetworkService,PoemService,RandomService,SocialService,StatusService,TextService,TranslateService,WebparseService,DaiMaZhiXingService,MinGanCiShiBieService,ZhiNengSouSuoService,ShuiYinYuAigcBiaoShiService
 };
 use crate::Result;
 use once_cell::sync::Lazy;
@@ -61,6 +61,12 @@ impl Client {
     pub fn last_response_meta(&self) -> Option<ResponseMeta> {
         self.last_response_meta.read().ok().and_then(|guard| guard.clone())
     }
+    pub fn ai_and_models(&self) -> AiAndModelsService<'_> {
+        AiAndModelsService { client: self }
+    }
+    pub fn billing(&self) -> BillingService<'_> {
+        BillingService { client: self }
+    }
     pub fn clipzy_zai_xian_jian_tie_ban(&self) -> ClipzyZaiXianJianTieBanService<'_> {
         ClipzyZaiXianJianTieBanService { client: self }
     }
@@ -72,6 +78,9 @@ impl Client {
     }
     pub fn dictionary(&self) -> DictionaryService<'_> {
         DictionaryService { client: self }
+    }
+    pub fn food(&self) -> FoodService<'_> {
+        FoodService { client: self }
     }
     pub fn game(&self) -> GameService<'_> {
         GameService { client: self }
@@ -105,6 +114,9 @@ impl Client {
     }
     pub fn webparse(&self) -> WebparseService<'_> {
         WebparseService { client: self }
+    }
+    pub fn dai_ma_zhi_xing(&self) -> DaiMaZhiXingService<'_> {
+        DaiMaZhiXingService { client: self }
     }
     pub fn min_gan_ci_shi_bie(&self) -> MinGanCiShiBieService<'_> {
         MinGanCiShiBieService { client: self }

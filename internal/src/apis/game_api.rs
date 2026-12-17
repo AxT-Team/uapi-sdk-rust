@@ -23,6 +23,15 @@ pub enum GetGameEpicFreeError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_game_minecraft_bedrockstatus`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetGameMinecraftBedrockstatusError {
+    Status400(models::GetGameMinecraftBedrockstatus400Response),
+    Status500(models::GetGameMinecraftBedrockstatus500Response),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_game_minecraft_historyid`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -123,6 +132,44 @@ pub async fn get_game_epic_free(configuration: &configuration::Configuration, ) 
     } else {
         let content = resp.text().await?;
         let entity: Option<GetGameEpicFreeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+pub async fn get_game_minecraft_bedrockstatus(configuration: &configuration::Configuration, server: &str) -> Result<models::GetGameMinecraftBedrockstatus200Response, Error<GetGameMinecraftBedrockstatusError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_server = server;
+
+    let uri_str = format!("{}/game/minecraft/bedrockstatus", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("server", &p_query_server.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetGameMinecraftBedrockstatus200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetGameMinecraftBedrockstatus200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetGameMinecraftBedrockstatusError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

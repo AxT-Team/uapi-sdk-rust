@@ -424,7 +424,7 @@ pub async fn get_network_urlstatus(configuration: &configuration::Configuration,
     }
 }
 
-/// 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+/// 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：`GET /api/v1/network/whois?domain=google.com`   - 返回一个JSON对象，`whois` 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：`GET /api/v1/network/whois?domain=google.com&format=json`   - 返回一个JSON对象，`whois` 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 `registered` 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
 pub async fn get_network_whois(configuration: &configuration::Configuration, domain: &str, format: Option<&str>) -> Result<models::GetNetworkWhois200Response, Error<GetNetworkWhoisError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_domain = domain;

@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// PostTextMarkdownToHtml400ResponseOneOf1 : 缺少 Markdown 文本
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostTextMarkdownToHtml400ResponseOneOf1 {
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
@@ -20,6 +21,7 @@ pub struct PostTextMarkdownToHtml400ResponseOneOf1 {
 }
 
 impl PostTextMarkdownToHtml400ResponseOneOf1 {
+    /// 缺少 Markdown 文本
     pub fn new() -> PostTextMarkdownToHtml400ResponseOneOf1 {
         PostTextMarkdownToHtml400ResponseOneOf1 {
             code: None,

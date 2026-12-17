@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GetGithubUser400ResponseOneOf1 : 非法的作用域
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetGithubUser400ResponseOneOf1 {
     /// 错误码。
@@ -22,6 +23,7 @@ pub struct GetGithubUser400ResponseOneOf1 {
 }
 
 impl GetGithubUser400ResponseOneOf1 {
+    /// 非法的作用域
     pub fn new() -> GetGithubUser400ResponseOneOf1 {
         GetGithubUser400ResponseOneOf1 {
             code: None,

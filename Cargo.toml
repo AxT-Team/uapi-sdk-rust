@@ -1,14 +1,13 @@
 [package]
 name = "uapi-sdk-rust"
-version = "0.1.18"
+version = "0.1.19"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-description = "Official Rust SDK for UAPI / uapis.cn — idiomatic, typed wrapper around 100+ free public-API endpoints (network, text, image, social, translation, search). Generated from the live OpenAPI 3.1 spec."
+description = "UAPI OpenAPI Rust SDK - idiomatic, typed, domain-driven API client."
 repository = "https://github.com/AxT-Team/uapi-sdk-rust"
 documentation = "https://docs.rs/uapi-sdk-rust"
-homepage = "https://uapis.cn/docs/sdk/rust"
 readme = "README.md"
-keywords = ["uapi", "uapis", "sdk", "openapi", "public-api"]
+keywords = ["uapi", "sdk", "api", "client"]
 categories = ["api-bindings", "web-programming::http-client"]
 
 [features]

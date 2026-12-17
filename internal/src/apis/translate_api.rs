@@ -28,6 +28,7 @@ pub enum GetAiTranslateLanguagesError {
 pub enum PostAiTranslateError {
     Status400(models::PostAiTranslate400Response),
     Status401(models::PostAiTranslate401Response),
+    Status422(models::PostAiTranslate422Response),
     Status429(models::PostAiTranslate429Response),
     Status500(models::PostAiTranslate500Response),
     UnknownValue(serde_json::Value),

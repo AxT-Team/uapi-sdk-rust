@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**post_image_compress**](ImageApi.md#post_image_compress) | **POST** /image/compress | 无损压缩图片
 [**post_image_decode**](ImageApi.md#post_image_decode) | **POST** /image/decode | 解码并缩放图片
 [**post_image_frombase64**](ImageApi.md#post_image_frombase64) | **POST** /image/frombase64 | 通过Base64编码上传图片
+[**post_image_matting**](ImageApi.md#post_image_matting) | **POST** /image/matting | 图片抠图（背景移除）
 [**post_image_motou**](ImageApi.md#post_image_motou) | **POST** /image/motou | 生成摸摸头GIF
 [**post_image_nsfw**](ImageApi.md#post_image_nsfw) | **POST** /image/nsfw | 图片敏感检测
 [**post_image_ocr**](ImageApi.md#post_image_ocr) | **POST** /image/ocr | 通用 OCR 文字识别
@@ -50,17 +51,17 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: image/png, application/json
+- **Accept**: image/*, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_image_bing_daily
 
-> std::path::PathBuf get_image_bing_daily(date, random, resolution, format)
+> std::path::PathBuf get_image_bing_daily(date, random, resolution, market, format)
 获取必应每日壁纸
 
-这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
 ### Parameters
 
@@ -70,6 +71,7 @@ Name | Type | Description  | Required | Notes
 **date** | Option<**String**> | 壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。 |  |
 **random** | Option<**bool**> | 是否每次请求随机返回一张历史壁纸。传 `true` 时生效；不能和 `date` 同时使用。不传或传 `false` 时保持默认当天/指定日期逻辑。 |  |[default to false]
 **resolution** | Option<**String**> | 返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。 |  |[default to 4k]
+**market** | Option<**String**> | 壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。 |  |[default to zh-CN]
 **format** | Option<**String**> | 响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。 |  |[default to image]
 
 ### Return type
@@ -83,7 +85,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: image/jpeg, application/json
+- **Accept**: image/webp, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -93,7 +95,7 @@ No authorization required
 > models::GetImageBingDailyHistory200Response get_image_bing_daily_history(date, resolution, page, page_size)
 查询必应壁纸历史
 
-这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
 ### Parameters
 
@@ -244,7 +246,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: multipart/form-data
-- **Accept**: image/png, application/json
+- **Accept**: image/*, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -313,6 +315,46 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## post_image_matting
+
+> models::PostImageMatting200Response post_image_matting(background_color, feather_px, file, image_base64, image_name, jpeg_quality, model, out_format, output, threshold, url)
+图片抠图（背景移除）
+
+还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**background_color** | Option<**String**> | 合成的底色。仅在 output=background 时生效。 |  |
+**feather_px** | Option<**i32**> | 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 |  |
+**file** | Option<**std::path::PathBuf**> | 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 |  |
+**image_base64** | Option<**String**> | 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 |  |
+**image_name** | Option<**String**> | 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 |  |
+**jpeg_quality** | Option<**i32**> | JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。 |  |
+**model** | Option<**String**> | 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 |  |[default to general]
+**out_format** | Option<**String**> | 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 |  |[default to png]
+**output** | Option<**String**> | 输出内容的形态。不传时默认输出 cutout。 |  |[default to cutout]
+**threshold** | Option<**f64**> | alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 |  |
+**url** | Option<**String**> | 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 |  |
+
+### Return type
+
+[**models::PostImageMatting200Response**](post_image_matting_200_response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -476,7 +518,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: multipart/form-data
-- **Accept**: image/png, application/json
+- **Accept**: image/*, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

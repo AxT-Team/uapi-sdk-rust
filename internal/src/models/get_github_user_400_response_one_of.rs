@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// GetGithubUser400ResponseOneOf : 参数组合冲突
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetGithubUser400ResponseOneOf {
     /// 错误码。
@@ -22,6 +23,7 @@ pub struct GetGithubUser400ResponseOneOf {
 }
 
 impl GetGithubUser400ResponseOneOf {
+    /// 参数组合冲突
     pub fn new() -> GetGithubUser400ResponseOneOf {
         GetGithubUser400ResponseOneOf {
             code: None,

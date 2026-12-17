@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// PostTextMarkdownToPdf503ResponseOneOf : 服务未就绪
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostTextMarkdownToPdf503ResponseOneOf {
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
@@ -20,6 +21,7 @@ pub struct PostTextMarkdownToPdf503ResponseOneOf {
 }
 
 impl PostTextMarkdownToPdf503ResponseOneOf {
+    /// 服务未就绪
     pub fn new() -> PostTextMarkdownToPdf503ResponseOneOf {
         PostTextMarkdownToPdf503ResponseOneOf {
             code: None,

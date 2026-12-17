@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetMiscPhoneinfo200Response {
+    /// 归属城市的固定电话区号，带前导 0 的字符串（如 `010`、`0755`）。直辖市统一返回北京 `010`、上海 `021`、天津 `022`、重庆 `023`；港澳台、特殊号段或无法识别城市时返回空字符串。
+    #[serde(rename = "area_code", skip_serializing_if = "Option::is_none")]
+    pub area_code: Option<String>,
     #[serde(rename = "city", skip_serializing_if = "Option::is_none")]
     pub city: Option<String>,
     #[serde(rename = "province", skip_serializing_if = "Option::is_none")]
@@ -25,6 +28,7 @@ pub struct GetMiscPhoneinfo200Response {
 impl GetMiscPhoneinfo200Response {
     pub fn new() -> GetMiscPhoneinfo200Response {
         GetMiscPhoneinfo200Response {
+            area_code: None,
             city: None,
             province: None,
             sp: None,

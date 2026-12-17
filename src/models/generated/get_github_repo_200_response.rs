@@ -17,8 +17,8 @@ pub struct GetGithubRepo200Response {
     #[serde(rename = "archived", skip_serializing_if = "Option::is_none")]
     pub archived: Option<bool>,
     /// 协作者列表。受权限限制时可能为 null 或空数组。
-    #[serde(rename = "collaborators", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub collaborators: Option<Option<Vec<models::GetGithubRepo200ResponseCollaboratorsInner>>>,
+    #[serde(rename = "collaborators", skip_serializing_if = "Option::is_none")]
+    pub collaborators: Option<Vec<models::GetGithubRepo200ResponseCollaboratorsInner>>,
     /// 创建时间（ISO 8601）。
     #[serde(rename = "created_at", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
@@ -52,8 +52,8 @@ pub struct GetGithubRepo200Response {
     /// 语言统计（键为语言名，值为代码字节数）。
     #[serde(rename = "languages", skip_serializing_if = "Option::is_none")]
     pub languages: Option<std::collections::HashMap<String, i32>>,
-    #[serde(rename = "latest_release", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub latest_release: Option<Option<Box<models::GetGithubRepo200ResponseLatestRelease>>>,
+    #[serde(rename = "latest_release", skip_serializing_if = "Option::is_none")]
+    pub latest_release: Option<Box<models::GetGithubRepo200ResponseLatestRelease>>,
     /// 开源许可证名称。
     #[serde(rename = "license", skip_serializing_if = "Option::is_none")]
     pub license: Option<String>,

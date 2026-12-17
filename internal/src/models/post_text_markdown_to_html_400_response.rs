@@ -15,8 +15,8 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum PostTextMarkdownToHtml400Response {
     PostTextMarkdownToHtml400ResponseOneOf(Box<models::PostTextMarkdownToHtml400ResponseOneOf>),
-    Markdown(Box<models::Markdown>),
     PostTextMarkdownToHtml400ResponseOneOf1(Box<models::PostTextMarkdownToHtml400ResponseOneOf1>),
+    PostTextMarkdownToHtml400ResponseOneOf2(Box<models::PostTextMarkdownToHtml400ResponseOneOf2>),
 }
 
 impl Default for PostTextMarkdownToHtml400Response {

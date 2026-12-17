@@ -14,10 +14,10 @@ use serde::{Deserialize, Serialize};
 /// GetSocialBilibiliLiveroom200ResponseNewPendants : 主播佩戴信息。
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetSocialBilibiliLiveroom200ResponseNewPendants {
-    #[serde(rename = "badge", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub badge: Option<Option<Box<models::GetSocialBilibiliLiveroom200ResponseNewPendantsBadge>>>,
-    #[serde(rename = "frame", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub frame: Option<Option<Box<models::GetSocialBilibiliLiveroom200ResponseNewPendantsFrame>>>,
+    #[serde(rename = "badge", skip_serializing_if = "Option::is_none")]
+    pub badge: Option<Box<models::GetSocialBilibiliLiveroom200ResponseNewPendantsBadge>>,
+    #[serde(rename = "frame", skip_serializing_if = "Option::is_none")]
+    pub frame: Option<Box<models::GetSocialBilibiliLiveroom200ResponseNewPendantsFrame>>,
 }
 
 impl GetSocialBilibiliLiveroom200ResponseNewPendants {

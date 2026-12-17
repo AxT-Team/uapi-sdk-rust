@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// PostImageOcr400ResponseOneOf : 缺少图片来源
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostImageOcr400ResponseOneOf {
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
@@ -20,6 +21,7 @@ pub struct PostImageOcr400ResponseOneOf {
 }
 
 impl PostImageOcr400ResponseOneOf {
+    /// 缺少图片来源
     pub fn new() -> PostImageOcr400ResponseOneOf {
         PostImageOcr400ResponseOneOf {
             code: None,

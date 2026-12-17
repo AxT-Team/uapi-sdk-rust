@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// PostTextMarkdownToPdf400ResponseOneOf3 : 图片地址不支持
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostTextMarkdownToPdf400ResponseOneOf3 {
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
@@ -20,6 +21,7 @@ pub struct PostTextMarkdownToPdf400ResponseOneOf3 {
 }
 
 impl PostTextMarkdownToPdf400ResponseOneOf3 {
+    /// 图片地址不支持
     pub fn new() -> PostTextMarkdownToPdf400ResponseOneOf3 {
         PostTextMarkdownToPdf400ResponseOneOf3 {
             code: None,

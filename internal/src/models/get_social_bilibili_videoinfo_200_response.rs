@@ -100,8 +100,8 @@ pub struct GetSocialBilibiliVideoinfo200Response {
     /// 视频所属的子分区名称。
     #[serde(rename = "tname", skip_serializing_if = "Option::is_none")]
     pub tname: Option<String>,
-    #[serde(rename = "ugc_season", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub ugc_season: Option<Option<Box<models::GetSocialBilibiliVideoinfo200ResponseUgcSeason>>>,
+    #[serde(rename = "ugc_season", skip_serializing_if = "Option::is_none")]
+    pub ugc_season: Option<Box<models::GetSocialBilibiliVideoinfo200ResponseUgcSeason>>,
     /// 稿件分P总数。如果是单P视频，则为1。
     #[serde(rename = "videos", skip_serializing_if = "Option::is_none")]
     pub videos: Option<f64>,
